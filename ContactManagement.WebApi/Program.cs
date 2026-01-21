@@ -1,3 +1,8 @@
+using ContactManagement.Infrastructure.Data;
+using ContactManagement.Infrastructure.Mappings;
+using ContactManagement.Infrastructure.Repositories;
+using ContactManagement.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace ContactManagement.WebApi
 {
@@ -7,9 +12,14 @@ namespace ContactManagement.WebApi
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllers();
-            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddEndpointsApiExplorer(); 
             builder.Services.AddSwaggerGen();
-            var app = builder.Build();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))) ;
+            builder.Services.AddScoped<IContactRepository , ContactRepository>();
+            builder.Services.AddScoped<IContactService , ContactService>();
+            builder.Services.AddAutoMapper(typeof(ContactProfile).Assembly);
+			var app = builder.Build();
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();

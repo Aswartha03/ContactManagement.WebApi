@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ContactManagement.Core/ContactManagement.Core.csproj" Id="a1add1bd-4698-4b27-9f29-b78dd30a1415" />
+  <Project Path="ContactManagement.Infrastructure/ContactManagement.Infrastructure.csproj" Id="d3a698cf-d341-4707-9dc5-400dc59b9e12" />
+  <Project Path="ContactManagement.WebApi/ContactManagement.WebApi.csproj" />
+</Solution>
